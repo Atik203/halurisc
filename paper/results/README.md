@@ -2,6 +2,8 @@
 
 These files are the exact values used in the manuscript. They are copied from the local `artifacts/results/negative_result/` and review outputs so a reviewer can inspect them without rebuilding the data pipeline.
 
+The three input feature matrices are bundled in `paper/data/`; `paper/reproduce.ps1` uses them by default.
+
 | File | Paper use | Source |
 |---|---|---|
 | `transfer_summary.json` | Controlled transfer table, label-budget table | `scripts/reproduce_transfer.py --out artifacts/results/negative_result/reproduce` |
