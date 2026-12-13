@@ -150,7 +150,7 @@ the ECE on the disjoint 900-row test from 0.819 to 0.134.
 
 ```powershell
 # 1. Clone the repository
-git clone https://github.com/Atik203/HaluRISC.git
+git clone https://github.com/Atik203/halurisc.git
 cd HaluRISC
 
 # 2. Activate virtual environment (or create one)

@@ -4,7 +4,7 @@ This folder is the reviewer-facing entry point for the paper:
 
 > **Cross-Domain Hallucination Detection for Large Language Models with Evidence-Consistent Feature Models**
 
-**Repository:** https://github.com/Atik203/HaluRISC  
+**Repository:** https://github.com/Atik203/halurisc  
 **Tag for the submission version:** `paper-v1.0`
 
 It contains the frozen result files and a short, portable reproduction path. The full product/demo code remains in the repository root; it is not required to check the paper's numbers.

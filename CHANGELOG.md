@@ -18,4 +18,4 @@ All notable changes to this project are recorded here. The format follows
 - Reproduction scripts, pinned dependencies, tests, citation metadata,
   contribution guide, security policy, and code of conduct.
 
-[1.0.0]: https://github.com/Atik203/HaluRISC/releases/tag/v1.0.0
+[1.0.0]: https://github.com/Atik203/halurisc/releases/tag/v1.0.0
