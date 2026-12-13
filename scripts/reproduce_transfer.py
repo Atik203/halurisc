@@ -45,9 +45,9 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def load():
-    feat = pd.read_parquet(ROOT / "data/processed/features_full.parquet")
-    ext = pd.read_parquet(ROOT / "data/processed/external_features.parquet")
+def load(data_dir: Path):
+    feat = pd.read_parquet(data_dir / "features_full.parquet")
+    ext = pd.read_parquet(data_dir / "external_features.parquet")
     for d in (feat, ext):
         d["log_n_words"] = np.log1p(d["n_words"])
         d["log_n_chars"] = np.log1p(d["n_chars"])
@@ -68,10 +68,11 @@ def learner(name: str):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=ROOT / "artifacts/results/negative_result/reproduce")
+    ap.add_argument("--data-dir", type=Path, default=ROOT / "data/processed")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
-    feat, ext = load()
+    feat, ext = load(args.data_dir)
     base = [c for c in feat.columns if c not in META]
     tr = feat[feat.split == "train"]
 
@@ -102,7 +103,7 @@ def main() -> None:
     pd.DataFrame(rows).to_csv(args.out / "scores_qa.csv", index=False)
 
     # Label budget, three sampling seeds per k.
-    cal = pd.read_parquet(ROOT / "data/processed/calibration_features.parquet")
+    cal = pd.read_parquet(args.data_dir / "calibration_features.parquet")
     cal["log_n_words"] = np.log1p(cal["n_words"])
     cal["log_n_chars"] = np.log1p(cal["n_chars"])
     qa = ext[ext.task == "qa"]
@@ -129,9 +130,9 @@ def main() -> None:
     summary["label_budget"] = budget
 
     hashes = {p.name: sha256(p) for p in [
-        ROOT / "data/processed/features_full.parquet",
-        ROOT / "data/processed/external_features.parquet",
-        ROOT / "data/processed/calibration_features.parquet",
+        args.data_dir / "features_full.parquet",
+        args.data_dir / "external_features.parquet",
+        args.data_dir / "calibration_features.parquet",
     ]}
     (args.out / "hashes.json").write_text(json.dumps(hashes, indent=2), encoding="utf-8")
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

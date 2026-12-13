@@ -38,16 +38,20 @@ Key numbers:
 | Three-feature screen at 50 labels | 0.8032 |
 | 26-feature linear model at 500 labels | 0.8152 |
 
-## Reproduce from precomputed features
+## Reproduce from the bundled derived features
+
+The three numeric feature files are bundled in `paper/data/`:
+
+- `features_full.parquet`
+- `external_features.parquet`
+- `calibration_features.parquet`
+
+They contain feature values and binary labels only — no raw questions, contexts, or answers.
 
 Prerequisites:
 
 - Python 3.12
 - `pip install -r requirements.txt`
-- Three precomputed files in `data/processed/`:
-  - `features_full.parquet`
-  - `external_features.parquet`
-  - `calibration_features.parquet`
 
 Run one command:
 
@@ -60,6 +64,8 @@ or:
 ```bash
 bash paper/reproduce.sh
 ```
+
+If `paper/data/` is absent, the script falls back to `data/processed/`.
 
 The script:
 
@@ -81,7 +87,7 @@ row-level support outside       0.8411     0.8411    +0.0000  PASS
 
 ## Full reproduction from raw data
 
-The parquet files are not committed because they are large and the datasets have their own licences. To rebuild them:
+The raw corpora are not committed; the bundled `paper/data/` files are derived numeric matrices. To rebuild them from the official sources:
 
 ```powershell
 python src/data/download.py
@@ -90,6 +96,8 @@ python src/features/extract_features.py
 
 python src/data/download_ragtruth.py
 python src/features/extract_external_features.py
+
+python src/models/run_b6_modified.py
 python src/models/fit_ec_xgb_calibrator.py
 ```
 

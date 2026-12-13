@@ -21,10 +21,11 @@ META = {"sample_id", "item_idx", "label", "split"}
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=ROOT / "paper/results/support_coverage.json")
+    ap.add_argument("--data-dir", type=Path, default=ROOT / "data/processed")
     args = ap.parse_args()
 
-    feat = pd.read_parquet(ROOT / "data/processed/features_full.parquet")
-    ext = pd.read_parquet(ROOT / "data/processed/external_features.parquet")
+    feat = pd.read_parquet(args.data_dir / "features_full.parquet")
+    ext = pd.read_parquet(args.data_dir / "external_features.parquet")
 
     feats = [c for c in feat.columns if c not in META]
     train = feat[feat["split"] == "train"]
