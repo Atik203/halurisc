@@ -1,0 +1,5 @@
+{
+  "features_full.parquet": "30caf0cdf62daf57d447926d491f9f5d658a3dc2b567426b86dd4bfcb910adb6",
+  "external_features.parquet": "f838aecb16e801b740ef58b3c9cfbb73472dce5f0ac6da2eaccad21e751c8a4b",
+  "calibration_features.parquet": "7df99e2ed7850e0e76e67815509b2d710fe4e8a97254361a9c20fbb830834ae8"
+}

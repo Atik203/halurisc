@@ -9,7 +9,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.metrics import roc_auc_score
 from xgboost import XGBClassifier
 
-ROOT = Path(r"G:/PROJECT/HaluRISC")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts/results/negative_result"
 cal = pd.read_parquet(ROOT / "data/processed/calibration_features.parquet")
 ext = pd.read_parquet(ROOT / "data/processed/external_features.parquet")

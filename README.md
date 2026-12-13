@@ -10,6 +10,18 @@
 
 ---
 
+## 📄 Paper and reproduction
+
+This repository accompanies the paper **“Cross-Domain Hallucination Detection for Large Language Models with Evidence-Consistent Feature Models.”**
+
+- **Reviewer guide:** [`paper/README.md`](paper/README.md)
+- **Frozen results:** [`paper/results/`](paper/results/)
+- **One-command check:** `pwsh -File paper/reproduce.ps1`
+
+The paper-focused folder contains the exact result files and a portable check that reproduces the controlled transfer table, the label-budget curve, and the 84.11% support-coverage result. The web application below is a demonstration layer; it is not required to verify the paper.
+
+---
+
 ## 🌟 Key Features
 
 - 💬 **Conversational AI Risk Analyst (`assistant-ui`)**: Interactive streaming chat powered by GPT 5.6 Luna that explains why an answer is risky in natural language.
@@ -330,6 +342,7 @@ HaluRISC/
 │   ├── explain/            # shap_analysis.py
 │   └── api/                # FastAPI main.py (/predict, /explain, /verify, /judge, /health)
 ├── configs/                # version_b.yaml (run-all protocol)
+├── paper/                  # reviewer guide, frozen paper results, one-command reproduction
 ├── colab/                  # self-contained HaluRISC_Training_Version_B.ipynb + helpers
 ├── artifacts/
 │   ├── models/             # model, calibrator, scaler, SHAP explainer artifacts

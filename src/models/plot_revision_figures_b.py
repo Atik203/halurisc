@@ -5,7 +5,7 @@ panel labels in bold at the top-left, no in-panel titles, tight_layout.
 Every plotted number is read from an artifact or matches the manuscript table;
 the assertions in each function fail loudly if an artifact drifts.
 
-Writes ONLY to Journal_Paper/figures/revision/ (created on demand) and never
+Writes ONLY to paper/figures/revision/ (created on demand) and never
 touches artifacts/ or Journal_Paper/*.tex.
 
   length_analysis.png   1x2  hallucination rate and mean score / FP / FN by length bin
@@ -37,7 +37,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "artifacts" / "results"
-OUT = ROOT / "Journal_Paper" / "figures" / "revision"
+OUT = ROOT / "paper" / "figures" / "revision"
 DPI = 650
 SEEDS = (42, 123, 456)
 

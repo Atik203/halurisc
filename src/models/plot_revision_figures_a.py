@@ -1,6 +1,6 @@
 """Revision figure set A: ROC/PR curves, confusion matrices, operating point and label budget.
 
-Writes ONLY to ``Journal_Paper/figures/revision/`` (no artifacts, no manuscript edits).
+Writes ONLY to ``paper/figures/revision/`` (no artifacts, no manuscript edits).
 
 Figures
 -------
@@ -86,7 +86,7 @@ from sklearn.metrics import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "Journal_Paper" / "figures" / "revision"
+OUT = ROOT / "paper" / "figures" / "revision"
 RESULTS = ROOT / "artifacts" / "results"
 MODELS = ROOT / "artifacts" / "models"
 PROCESSED = ROOT / "data" / "processed"

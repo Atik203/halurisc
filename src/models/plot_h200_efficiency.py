@@ -1,7 +1,7 @@
 """Paper-grade figure for the H200 appendix (throughput and VRAM on the slice).
 
 Reads artifacts/results/h200/efficiency.csv and writes
-Journal_Paper/figures/revision/h200_efficiency.png at 600 dpi.
+paper/figures/revision/h200_efficiency.png at 600 dpi.
 
 Left panel : NLI throughput vs batch size for the deployed stack, with the two
              alternative encoders marked at batch 256.
@@ -23,7 +23,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "artifacts" / "results" / "h200" / "efficiency.csv"
-OUT = ROOT / "Journal_Paper" / "figures" / "revision" / "h200_efficiency.png"
+OUT = ROOT / "paper" / "figures" / "revision" / "h200_efficiency.png"
 DPI = 600
 
 C_BASE = "#2C3E7B"

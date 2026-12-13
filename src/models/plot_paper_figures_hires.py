@@ -6,7 +6,7 @@ dpi=600 gives exactly 600 DPI at that width. This fixes the earlier problem
 where 16-18-inch-wide figures were drawn with 8-10 pt fonts and shrunk onto
 the page at about 3 pt.
 
-Writes ONLY to Journal_Paper/figures/. The artifact figures under
+Writes ONLY to paper/figures/. The artifact figures under
 artifacts/figures/ are hashed in docs/manifest.frozen.json and are never
 overwritten.
 
@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-FIG_PAPER = ROOT / "Journal_Paper" / "figures"
+FIG_PAPER = ROOT / "paper" / "figures"
 THRESHOLD = 0.5
 SEED = 42
 DPI = 650

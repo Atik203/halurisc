@@ -99,6 +99,10 @@ web/*.log
 # Local chat history database (created at runtime)
 web/data/
 
+# Paper reproduction outputs (frozen results are committed; generated outputs are not)
+paper/results/generated/
+paper/figures/generated/
+
 # IDE & OS
 .idea/
 .DS_Store

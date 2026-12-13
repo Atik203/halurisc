@@ -1,0 +1,12 @@
+{
+  "target_rows": 900,
+  "features": 26,
+  "outside_any_feature": 757,
+  "fraction_outside": 0.841111,
+  "inside_all_features": 143,
+  "fraction_inside": 0.158889,
+  "median_answer_length_source": 4.0,
+  "median_answer_length_target": 101.0,
+  "median_overlap_source": 0.9592,
+  "median_overlap_target": 0.6935
+}

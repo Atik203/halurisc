@@ -8,7 +8,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import roc_auc_score
 
-ROOT = Path(r"G:/PROJECT/HaluRISC")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts/results/negative_result"
 rng = np.random.default_rng(42)
 

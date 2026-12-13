@@ -10,7 +10,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.metrics import roc_auc_score
 from xgboost import XGBClassifier
 
-ROOT = Path(r"G:/PROJECT/HaluRISC")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts/results/negative_result"
 OUT.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(42)

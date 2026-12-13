@@ -8,7 +8,7 @@ Run from the repo root:
 import json
 from pathlib import Path
 
-ROOT = Path(r"G:/PROJECT/HaluRISC")
+ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "artifacts/results/negative_result"
 rows = []
 

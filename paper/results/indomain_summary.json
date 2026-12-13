@@ -1,0 +1,8 @@
+{
+  "dataset": "HaluEval QA test (n = 3,000)",
+  "note": "Controlled 26-feature learners; grouped 70/15/15 split; mean over seeds 42/123/456 where applicable.",
+  "logistic_26_auroc": 0.9932,
+  "random_forest_26_auroc": 0.9980,
+  "xgboost_26_auroc": 0.9979,
+  "source": "artifacts/results/b2/b2_model_comparison.csv"
+}

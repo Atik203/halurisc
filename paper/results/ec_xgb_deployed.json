@@ -1,0 +1,11 @@
+{
+  "model": "EC-XGB (m3, 35-feature deployment model)",
+  "dataset": "RAGTruth QA test",
+  "rows": 900,
+  "auroc": 0.5491,
+  "f1": 0.3081,
+  "ece": 0.7433,
+  "flag_rate": 0.9741,
+  "source": "artifacts/results/review/per_task_metrics.json",
+  "note": "Mean over seeds 42/123/456; the controlled 26-feature XGBoost row is in transfer_summary.json."
+}

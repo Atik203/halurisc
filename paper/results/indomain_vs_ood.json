@@ -1,0 +1,71 @@
+{
+  "table": [
+    {
+      "model": "heuristic",
+      "auroc_in": 0.9132,
+      "auroc_ood": 0.7447
+    },
+    {
+      "model": "length_only",
+      "auroc_in": 0.9759,
+      "auroc_ood": 0.7172
+    },
+    {
+      "model": "nli_only",
+      "auroc_in": 0.7177,
+      "auroc_ood": 0.3417
+    },
+    {
+      "model": "logistic",
+      "auroc_in": 0.9932,
+      "auroc_ood": 0.5592
+    },
+    {
+      "model": "random_forest",
+      "auroc_in": 0.9981,
+      "auroc_ood": 0.5168
+    },
+    {
+      "model": "xgboost",
+      "auroc_in": 0.9977,
+      "auroc_ood": 0.5728
+    }
+  ],
+  "heuristic_minus": {
+    "length_only": {
+      "delta": 0.0274,
+      "ci95": [
+        -0.0263,
+        0.0811
+      ]
+    },
+    "nli_only": {
+      "delta": 0.403,
+      "ci95": [
+        0.344,
+        0.4593
+      ]
+    },
+    "logistic": {
+      "delta": 0.1855,
+      "ci95": [
+        0.1458,
+        0.223
+      ]
+    },
+    "random_forest": {
+      "delta": 0.2279,
+      "ci95": [
+        0.1756,
+        0.281
+      ]
+    },
+    "xgboost": {
+      "delta": 0.1719,
+      "ci95": [
+        0.1212,
+        0.2247
+      ]
+    }
+  }
+}

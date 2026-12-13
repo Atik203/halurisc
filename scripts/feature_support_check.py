@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-ROOT = Path(r"G:/PROJECT/HaluRISC")
+ROOT = Path(__file__).resolve().parents[1]
 feat = pd.read_parquet(ROOT / "data/processed/features_full.parquet")
 ext = pd.read_parquet(ROOT / "data/processed/external_features.parquet")
 

@@ -11,8 +11,7 @@
 param(
     [switch]$SkipJudge,
     [switch]$RunQwen,
-    [switch]$Force,
-    [switch]$SkipBuild
+    [switch]$Force
 )
 
 $ErrorActionPreference = "Stop"
@@ -130,18 +129,6 @@ Invoke-Step "tests_rebuild" $py @(
     "tests\test_api.py",
     "-q"
 )
-
-if (-not $SkipBuild) {
-    $env:Path = "C:\texlive\2026\bin\windows;" + $env:Path
-    Push-Location (Join-Path $root "Journal_Paper")
-    try {
-        Invoke-Step "latex_build" "latexmk" @(
-            "-pdf", "-interaction=nonstopmode", "-outdir=out", "halurisc.tex"
-        )
-    } finally {
-        Pop-Location
-    }
-}
 
 if (Test-Path (Join-Path $root "src\models\review_number_audit.py")) {
     Invoke-Step "number_audit" $py @("src\models\review_number_audit.py")

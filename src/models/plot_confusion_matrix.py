@@ -20,7 +20,7 @@ from matplotlib.colors import LinearSegmentedColormap
 
 ROOT = Path(__file__).resolve().parents[2]
 PREDICTIONS = ROOT / "artifacts/results/rebuild/fixed_hp/fixed_hp_predictions.parquet"
-DEFAULT_OUT = ROOT / "Journal_Paper/figures/revision/confusion_matrix.png"
+DEFAULT_OUT = ROOT / "paper/figures/revision/confusion_matrix.png"
 
 
 def build_matrix(path: Path = PREDICTIONS) -> np.ndarray:
