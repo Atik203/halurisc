@@ -30,7 +30,7 @@ huggingface-hub==1.26.0
 fastapi==0.141.1
 uvicorn[standard]==0.52.1
 pydantic==2.13.4
-httpx==0.28.1
+httpx==0.29.0
 openai==2.53.0
 
 # Testing & Utilities
